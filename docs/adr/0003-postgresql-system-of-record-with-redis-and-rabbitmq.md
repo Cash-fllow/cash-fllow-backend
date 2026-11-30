@@ -2,18 +2,18 @@
 
 - Status: Accepted
 - Date: 2026-04-24
-- Deciders: MarketX maintainers
+- Deciders: Cash-fllow maintainers
 - Technical Story: #371 Introduce architecture decision records
 
 ## Context
 
-MarketX needs dependable transactional storage for marketplace entities, fast local development, cache and queue support, and a broker for domain-event distribution. These choices appear in code and setup docs today, but contributors do not have a single place that states which systems are authoritative and which are supporting infrastructure.
+Cash-fllow needs dependable transactional storage for marketplace entities, fast local development, cache and queue support, and a broker for domain-event distribution. These choices appear in code and setup docs today, but contributors do not have a single place that states which systems are authoritative and which are supporting infrastructure.
 
 That distinction matters because bugs and migrations should be reasoned about differently for system-of-record data, cached data, queued work, and published events.
 
 ## Decision
 
-MarketX standardizes on the following infrastructure roles:
+Cash-fllow standardizes on the following infrastructure roles:
 
 - PostgreSQL is the system of record for marketplace state and transactional workflows.
 - TypeORM is the primary ORM and entity mapping layer for persisted application data.

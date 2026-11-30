@@ -62,7 +62,7 @@ done
 # Print banner
 echo -e "${BLUE}"
 echo "╔════════════════════════════════════════════════════════════╗"
-echo "║         Artillery Load Testing - MarketX Backend          ║"
+echo "║         Artillery Load Testing - Cash-fllow Backend          ║"
 echo "╚════════════════════════════════════════════════════════════╝"
 echo -e "${NC}"
 

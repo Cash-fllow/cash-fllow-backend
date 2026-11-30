@@ -4,7 +4,7 @@
 
 Contract testing is a technique for testing integrations between services (like frontend and backend) by checking that messages sent between them conform to a shared understanding documented in a "contract".
 
-For MarketX, this means:
+For Cash-fllow, this means:
 - **Frontend teams** define what they expect from the backend API
 - **Backend team** verifies they meet those expectations
 - **Breaking changes** are caught automatically before deployment
@@ -55,7 +55,7 @@ npm run pact:verify
 ### 2. Check Results
 
 ```bash
- Verifying a pact between MarketX-Web-Frontend and MarketX-Backend
+ Verifying a pact between cash-fllow-web-frontend and cash-fllow-backend
    a request to get all products
    a request to get a specific product
    a request to create an order
@@ -129,8 +129,8 @@ Frontend teams write tests that generate contracts:
 import { PactV3 } from '@pact-foundation/pact';
 
 const provider = new PactV3({
-  consumer: 'MarketX-Web-Frontend',
-  provider: 'MarketX-Backend',
+  consumer: 'cash-fllow-web-frontend',
+  provider: 'cash-fllow-backend',
 });
 
 describe('Product API', () => {
@@ -185,7 +185,7 @@ npm run pact:publish
 │   Frontend Teams     │              │   Backend Team       │
 │  (Consumers)         │              │   (Provider)         │
 ├──────────────────────┤              ├──────────────────────┤
-│ • Web App            │              │ • MarketX-Backend    │
+│ • Web App            │              │ • cash-fllow-backend    │
 │ • Mobile App         │              │ • API Endpoints      │
 │ • Admin Panel        │              │ • State Handlers     │
 ├──────────────────────┤              ├──────────────────────┤
@@ -201,8 +201,8 @@ npm run pact:publish
 
 ```json
 {
-  "consumer": { "name": "MarketX-Web-Frontend" },
-  "provider": { "name": "MarketX-Backend" },
+  "consumer": { "name": "cash-fllow-web-frontend" },
+  "provider": { "name": "cash-fllow-backend" },
   "interactions": [
     {
       "description": "a request to get all products",
@@ -233,7 +233,7 @@ npm run pact:publish
 ### Key Components
 
 1. **Consumer:** The frontend application
-2. **Provider:** The backend API (MarketX-Backend)
+2. **Provider:** The backend API (cash-fllow-backend)
 3. **Interactions:** Expected request/response pairs
 4. **Provider State:** Setup needed before the test
 5. **Matching Rules:** Flexible matching (types, regex, etc.)
@@ -298,9 +298,9 @@ The workflow runs automatically on:
    All consumer contracts verified successfully
    
    Verified contracts:
-   • MarketX-Web-Frontend (4 interactions)
-   • MarketX-Mobile-App (3 interactions)
-   • MarketX-Admin-Panel (2 interactions)
+   • cash-fllow-web-frontend (4 interactions)
+   • cash-fllow-mobile-app (3 interactions)
+   • cash-fllow-admin-panel (2 interactions)
 ```
 
 ##  Debugging Failed Verifications
@@ -311,7 +311,7 @@ The workflow runs automatically on:
 npm run pact:verify
 
 # Output:
- Verifying a pact between MarketX-Web-Frontend and MarketX-Backend
+ Verifying a pact between cash-fllow-web-frontend and cash-fllow-backend
    a request to get all products
    a request to get a specific product
   

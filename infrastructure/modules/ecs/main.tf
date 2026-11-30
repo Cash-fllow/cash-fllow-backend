@@ -1,7 +1,7 @@
-resource "aws_ecs_cluster" "main" { name = "marketx-cluster" }
+resource "aws_ecs_cluster" "main" { name = "Cash-fllow-cluster" }
 
 resource "aws_ecs_service" "api" {
-  name            = "marketx-api"
+  name            = "Cash-fllow-api"
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.api.arn
   desired_count   = 2
@@ -12,7 +12,7 @@ resource "aws_ecs_service" "api" {
   }
   load_balancer {
     target_group_arn = var.alb_target_group_arn
-    container_name   = "marketx-api"
+    container_name   = "Cash-fllow-api"
     container_port   = 3000
   }
 }

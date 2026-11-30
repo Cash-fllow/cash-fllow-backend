@@ -458,7 +458,7 @@ describe('AuthService', () => {
     it('should generate TOTP secret and return QR code', async () => {
       const mockSecret = 'JBSWY3DPEHPK3PXP';
       const mockOtpauth =
-        'otpauth://totp/MarketX:1?secret=JBSWY3DPEHPK3PXP&issuer=MarketX';
+        'otpauth://totp/Cash-fllow:1?secret=JBSWY3DPEHPK3PXP&issuer=Cash-fllow';
       const mockQrCode = 'data:image/png;base64,mockqr';
 
       jest.spyOn(otplib, 'generateSecret').mockReturnValue(mockSecret);

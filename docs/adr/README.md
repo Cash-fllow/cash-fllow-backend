@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-This directory stores Architecture Decision Records (ADRs) for MarketX.
+This directory stores Architecture Decision Records (ADRs) for Cash-fllow.
 
 ADRs capture architectural decisions that should remain easy to find long after the related pull request, issue, or chat thread is gone. They are especially useful when a choice affects multiple modules, changes contributor workflow, or introduces constraints that future work must respect.
 

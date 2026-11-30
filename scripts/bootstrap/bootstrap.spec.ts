@@ -29,7 +29,7 @@ describe('bootstrap.sh', () => {
   });
 
   it('creates .env from .env.example when .env is absent', () => {
-    const tmpDir = fs.mkdtempSync('/tmp/marketx-bootstrap-test-');
+    const tmpDir = fs.mkdtempSync('/tmp/Cash-fllow-bootstrap-test-');
     try {
       // Minimal .env.example
       fs.writeFileSync(path.join(tmpDir, '.env.example'), 'NODE_ENV=development\n');
@@ -57,7 +57,7 @@ describe('bootstrap.sh', () => {
   });
 
   it('skips .env copy when .env already exists', () => {
-    const tmpDir = fs.mkdtempSync('/tmp/marketx-bootstrap-existing-env-');
+    const tmpDir = fs.mkdtempSync('/tmp/Cash-fllow-bootstrap-existing-env-');
     try {
       fs.writeFileSync(path.join(tmpDir, '.env.example'), 'NODE_ENV=development\n');
       fs.writeFileSync(path.join(tmpDir, '.env'), 'NODE_ENV=test\n');

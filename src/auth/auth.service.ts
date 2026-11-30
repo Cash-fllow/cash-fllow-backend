@@ -126,7 +126,7 @@ export class AuthService {
     await this.usersService.update2FA(parseInt(userId, 10), secret, true);
 
     const otpauth = generateURI({
-      issuer: 'MarketX',
+      issuer: 'Cash-fllow',
       label: userId,
       secret,
     });
@@ -136,7 +136,7 @@ export class AuthService {
   }
 
   forgotPassword(email: string): void {
-    const resetUrl = `https://marketx.com/reset-password?token=mock-token-${Date.now()}`;
+    const resetUrl = `https://cash-fllow.com/reset-password?token=mock-token-${Date.now()}`;
 
     this.eventEmitter.emit(
       EventNames.AUTH_PASSWORD_RESET_REQUESTED,

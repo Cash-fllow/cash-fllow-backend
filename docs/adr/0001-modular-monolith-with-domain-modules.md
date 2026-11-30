@@ -2,18 +2,18 @@
 
 - Status: Accepted
 - Date: 2026-04-24
-- Deciders: MarketX maintainers
+- Deciders: Cash-fllow maintainers
 - Technical Story: #371 Introduce architecture decision records
 
 ## Context
 
-MarketX already operates as a single NestJS application that imports a large set of domain and infrastructure modules through `AppModule`. Contributors need a stable mental model for where new behavior belongs, how shared capabilities should be exposed, and when a feature should stay in-process versus becoming a separate service.
+Cash-fllow already operates as a single NestJS application that imports a large set of domain and infrastructure modules through `AppModule`. Contributors need a stable mental model for where new behavior belongs, how shared capabilities should be exposed, and when a feature should stay in-process versus becoming a separate service.
 
 Without a written decision, the repository invites accidental coupling in `common/`, one-off cross-module shortcuts, or premature microservice splits that would make local development and release coordination harder.
 
 ## Decision
 
-MarketX will remain a modular monolith by default.
+Cash-fllow will remain a modular monolith by default.
 
 - Domain capabilities should live in explicit NestJS feature modules such as `orders`, `payments`, `notifications`, `refunds`, `products`, and `auth`.
 - Cross-cutting platform capabilities should live in shared infrastructure modules such as `common`, `health`, `messaging`, `job-processing`, `redis-caching`, and `backup`.

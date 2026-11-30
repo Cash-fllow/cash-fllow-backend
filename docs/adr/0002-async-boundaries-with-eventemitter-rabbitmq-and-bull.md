@@ -2,12 +2,12 @@
 
 - Status: Accepted
 - Date: 2026-04-24
-- Deciders: MarketX maintainers
+- Deciders: Cash-fllow maintainers
 - Technical Story: #371 Introduce architecture decision records
 
 ## Context
 
-MarketX has multiple kinds of asynchronous work:
+Cash-fllow has multiple kinds of asynchronous work:
 
 - same-process side effects such as notifications and audit handlers
 - integration-facing event broadcast for downstream consumers
@@ -17,7 +17,7 @@ These flows were previously documented in several places, but the decision itsel
 
 ## Decision
 
-MarketX uses three async layers with distinct responsibilities:
+Cash-fllow uses three async layers with distinct responsibilities:
 
 - `@nestjs/event-emitter` handles in-process domain events and same-process fan-out between modules.
 - RabbitMQ publishes durable domain-event envelopes for external consumers and future service boundaries.

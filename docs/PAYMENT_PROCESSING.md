@@ -1,6 +1,6 @@
 # Payment Processing Module
 
-A comprehensive Stellar network payment monitoring and processing system for MarketX marketplace. This module handles XLM and USDC payments, monitors the Stellar network for incoming transactions, verifies payment amounts, and automatically updates order statuses.
+A comprehensive Stellar network payment monitoring and processing system for Cash-fllow marketplace. This module handles XLM and USDC payments, monitors the Stellar network for incoming transactions, verifies payment amounts, and automatically updates order statuses.
 
 ## Features
 

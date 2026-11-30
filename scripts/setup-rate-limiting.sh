@@ -3,7 +3,7 @@
 # Rate Limiting Setup Script
 # This script sets up Redis for rate limiting functionality
 
-echo "🚀 Setting up Rate Limiting for MarketX Backend"
+echo "🚀 Setting up Rate Limiting for Cash-fllow Backend"
 echo "================================================"
 
 # Check if Redis is installed

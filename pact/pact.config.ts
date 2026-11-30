@@ -12,7 +12,7 @@ declare const process: {
 export const PACT_CONFIG = {
   // Provider details
   provider: {
-    name: 'MarketX-Backend',
+    name: 'cash-fllow-backend',
     version: process.env.npm_package_version || '0.0.1',
   },
 
@@ -60,9 +60,9 @@ export const PACT_CONFIG = {
  * Consumer names for different frontend applications
  */
 export const CONSUMERS = {
-  WEB_APP: 'MarketX-Web-Frontend',
-  MOBILE_APP: 'MarketX-Mobile-App',
-  ADMIN_PANEL: 'MarketX-Admin-Panel',
+  WEB_APP: 'cash-fllow-web-frontend',
+  MOBILE_APP: 'cash-fllow-mobile-app',
+  ADMIN_PANEL: 'cash-fllow-admin-panel',
 } as const;
 
 /**

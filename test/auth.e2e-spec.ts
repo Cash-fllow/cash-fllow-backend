@@ -32,7 +32,7 @@ describe('Auth lifecycle (e2e)', () => {
   let ctx: E2EApp;
 
   const testUser = {
-    email: `auth_e2e_${Date.now()}@marketx.test`,
+    email: `auth_e2e_${Date.now()}@cash-fllow.test`,
     password: 'SecurePass123!',
     firstName: 'Auth',
     lastName: 'Tester',
@@ -106,7 +106,7 @@ describe('Auth lifecycle (e2e)', () => {
     it('rejects login for non-existent email with 401', async () => {
       await request(ctx.app.getHttpServer())
         .post('/auth/login')
-        .send({ email: 'ghost@marketx.test', password: 'SomePass123!' })
+        .send({ email: 'ghost@cash-fllow.test', password: 'SomePass123!' })
         .expect(401);
     });
   });
@@ -149,7 +149,7 @@ describe('Auth lifecycle (e2e)', () => {
     it('POST /auth/register — rejects missing password with 400', async () => {
       await request(ctx.app.getHttpServer())
         .post('/auth/register')
-        .send({ email: 'incomplete@marketx.test' })
+        .send({ email: 'incomplete@cash-fllow.test' })
         .expect(400);
     });
 

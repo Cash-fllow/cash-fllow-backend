@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the implementation of 4 critical tasks related to event contracts, message publishing, retry strategies, and dead-letter queue handling for the MarketX backend system.
+This document describes the implementation of 4 critical tasks related to event contracts, message publishing, retry strategies, and dead-letter queue handling for the Cash-fllow backend system.
 
 ## Tasks Completed
 

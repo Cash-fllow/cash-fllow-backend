@@ -211,7 +211,7 @@ MAX_URLENCODED_SIZE=10mb
 MAX_FILE_SIZE=50mb
 
 # CORS
-CORS_ORIGIN=http://localhost:3000,https://app.marketx.com
+CORS_ORIGIN=http://localhost:3000,https://app.cash-fllow.com
 
 # IP Management
 BLOCKED_IPS=192.0.2.1,192.0.2.2

@@ -1,8 +1,8 @@
-# MarketX Backend Security Testing Guide
+# Cash-fllow Backend Security Testing Guide
 
 ## Overview
 
-This module provides automated Dynamic Application Security Testing (DAST) for the MarketX Backend using OWASP ZAP. It focuses on detecting SQL Injection and Cross-Site Request Forgery (CSRF/XSRF) vulnerabilities.
+This module provides automated Dynamic Application Security Testing (DAST) for the Cash-fllow Backend using OWASP ZAP. It focuses on detecting SQL Injection and Cross-Site Request Forgery (CSRF/XSRF) vulnerabilities.
 
 ## Quick Start
 
@@ -37,7 +37,7 @@ npm run security:scan
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                  │
 │   ┌──────────────┐        ┌─────────────┐       ┌──────────┐   │
-│   │ OWASP ZAP    │───────▶│ MarketX API │       │ Reports  │   │
+│   │ OWASP ZAP    │───────▶│ Cash-fllow API │       │ Reports  │   │
 │   │ Scanner      │        │ (Target)    │       │ Storage  │   │
 │   └──────────────┘        └─────────────┘       └──────────┘   │
 │         │                                               ▲       │
@@ -130,9 +130,9 @@ Reports are generated in multiple formats:
 
 ```
 security/zap/reports/
-├── marketx_security_20260329_123456.json
-├── marketx_security_20260329_123456.html
-├── marketx_security_20260329_123456_summary.txt
+├── Cash-fllow_security_20260329_123456.json
+├── Cash-fllow_security_20260329_123456.html
+├── Cash-fllow_security_20260329_123456_summary.txt
 └── zap_report.json
 ```
 
@@ -242,7 +242,7 @@ security_scan:
 docker compose logs zap
 
 # Verify network connectivity
-docker exec marketx_zap_scanner ping api
+docker exec Cash-fllow_zap_scanner ping api
 ```
 
 ### API not responding to scanner
@@ -266,4 +266,4 @@ ascan:
 
 ## License
 
-Part of MarketX Backend - Security Testing Module
+Part of Cash-fllow Backend - Security Testing Module

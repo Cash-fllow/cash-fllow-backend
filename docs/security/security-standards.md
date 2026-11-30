@@ -1,8 +1,8 @@
-# MarketX Security Standards and Controls
+# Cash-fllow Security Standards and Controls
 
 ## Overview
 
-This document defines the technical security standards and controls implemented across the MarketX platform to ensure comprehensive security coverage.
+This document defines the technical security standards and controls implemented across the Cash-fllow platform to ensure comprehensive security coverage.
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains comprehensive load testing configurations for the MarketX Backend API using both **Artillery** and **K6**. These tests are designed to simulate 200 virtual users hitting heavy query endpoints over concentrated 5-minute durations to identify performance bottlenecks, memory capacity limits, and latency dropoffs.
+This directory contains comprehensive load testing configurations for the Cash-fllow Backend API using both **Artillery** and **K6**. These tests are designed to simulate 200 virtual users hitting heavy query endpoints over concentrated 5-minute durations to identify performance bottlenecks, memory capacity limits, and latency dropoffs.
 
 ## Purpose
 
@@ -143,7 +143,7 @@ bash load-testing/scripts/run-artillery.sh
 
 ```bash
 # Run with custom target
-TARGET_URL=https://staging.marketx.com artillery run load-testing/artillery/load-test.yml
+TARGET_URL=https://staging.cash-fllow.com artillery run load-testing/artillery/load-test.yml
 
 # Run with increased load
 artillery run \
@@ -409,7 +409,7 @@ netstat -an | grep 3000
 **Issue: High Error Rate**
 ```bash
 # Check application logs
-docker logs marketx-backend
+docker logs Cash-fllow-backend
 
 # Check database connections
 docker exec -it postgres psql -U postgres -c "SELECT count(*) FROM pg_stat_activity;"
@@ -421,7 +421,7 @@ docker exec -it postgres psql -U postgres -c "SELECT count(*) FROM pg_stat_activ
 NODE_OPTIONS="--max-old-space-size=4096" npm start
 
 # Monitor memory usage
-docker stats marketx-backend
+docker stats Cash-fllow-backend
 ```
 
 ## Advanced Scenarios
@@ -492,7 +492,7 @@ Consider scaling when:
 
 ## License
 
-This load testing suite is part of the MarketX Backend project.
+This load testing suite is part of the Cash-fllow Backend project.
 
 ---
 

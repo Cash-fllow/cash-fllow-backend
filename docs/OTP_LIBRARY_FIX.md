@@ -41,7 +41,7 @@ const otpauth = authenticator.keyuri(userId, 'YourAppName', secret);
 ```typescript
 const secret = generateSecret();
 const otpauth = generateURI({
-  issuer: 'MarketX',
+  issuer: 'Cash-fllow',
   label: userId,
   secret,
 });
@@ -91,11 +91,11 @@ Generates an otpauth:// URI for QR code generation.
 
 ```typescript
 const uri = generateURI({
-  issuer: 'MarketX',
+  issuer: 'Cash-fllow',
   label: 'user@example.com',
   secret: 'JBSWY3DPEHPK3PXP',
 });
-// Returns: 'otpauth://totp/MarketX:user@example.com?secret=...'
+// Returns: 'otpauth://totp/Cash-fllow:user@example.com?secret=...'
 ```
 
 ### verify(options)

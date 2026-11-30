@@ -12,11 +12,11 @@ import { MetricsController } from './metrics.controller';
 import { MetricsInterceptor } from './metrics.interceptor';
 import { MetricsService } from './metrics.service';
 
-export const HTTP_REQUEST_COUNT = 'marketx_http_requests_total';
-export const HTTP_REQUEST_DURATION = 'marketx_http_request_duration_seconds';
-export const DB_CONNECTION_STATUS = 'marketx_database_connection_status';
-export const BULL_QUEUE_DEPTH = 'marketx_bull_queue_depth';
-export const BULL_QUEUE_FAILED = 'marketx_bull_queue_failed_total';
+export const HTTP_REQUEST_COUNT = 'Cash-fllow_http_requests_total';
+export const HTTP_REQUEST_DURATION = 'Cash-fllow_http_request_duration_seconds';
+export const DB_CONNECTION_STATUS = 'Cash-fllow_database_connection_status';
+export const BULL_QUEUE_DEPTH = 'Cash-fllow_bull_queue_depth';
+export const BULL_QUEUE_FAILED = 'Cash-fllow_bull_queue_failed_total';
 
 @Module({
   imports: [

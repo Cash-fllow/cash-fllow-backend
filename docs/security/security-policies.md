@@ -1,8 +1,8 @@
-# MarketX Security Policies
+# Cash-fllow Security Policies
 
 ## Overview
 
-This document outlines the security policies and procedures that govern the MarketX platform's security posture and incident response capabilities.
+This document outlines the security policies and procedures that govern the Cash-fllow platform's security posture and incident response capabilities.
 
 ---
 

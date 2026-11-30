@@ -1,5 +1,5 @@
 ###############################################################################
-# OWASP ZAP Security Testing Docker Compose - MarketX Backend
+# OWASP ZAP Security Testing Docker Compose - Cash-fllow Backend
 # Standalone security testing configuration for penetration testing
 ###############################################################################
 
@@ -9,7 +9,7 @@ services:
   # ── OWASP ZAP Scanner ──────────────────────────────────────────
   zap:
     image: owasp/zap2docker-stable:latest
-    container_name: marketx_zap_scanner
+    container_name: Cash-fllow_zap_scanner
     restart: "no"
     command: zap-baseline.sh \
       -t "http://api:3000/" \
@@ -36,14 +36,14 @@ services:
     depends_on:
       - api
     networks:
-      - marketx_net
+      - Cash-fllow_net
     profiles:
       - security-test
 
   # ── OWASP ZAP Full Scan ─────────────────────────────────────────
   zap-full:
     image: owasp/zap2docker-stable:latest
-    container_name: marketx_zap_full_scanner
+    container_name: Cash-fllow_zap_full_scanner
     restart: "no"
     command: zap-full-scan.py \
       -t "http://api:3000/" \
@@ -57,14 +57,14 @@ services:
     depends_on:
       - api
     networks:
-      - marketx_net
+      - Cash-fllow_net
     profiles:
       - security-test
 
   # ── OWASP ZAP API Scan ──────────────────────────────────────────
   zap-api:
     image: owasp/zap2docker-stable:latest
-    container_name: marketx_zap_api_scanner
+    container_name: Cash-fllow_zap_api_scanner
     restart: "no"
     command: zap-api-scan.py \
       -f openapi \
@@ -77,14 +77,14 @@ services:
     depends_on:
       - api
     networks:
-      - marketx_net
+      - Cash-fllow_net
     profiles:
       - security-test
 
   # ── Security Test Runner ────────────────────────────────────────
   security-test-runner:
     image: owasp/zap2docker-stable:latest
-    container_name: marketx_security_runner
+    container_name: Cash-fllow_security_runner
     restart: "no"
     command: /bin/bash /zap/scripts/run-security-tests.sh
     volumes:
@@ -104,14 +104,14 @@ services:
       zap:
         condition: service_started
     networks:
-      - marketx_net
+      - Cash-fllow_net
     profiles:
       - security-test
 
   # ── Report Aggregator ───────────────────────────────────────────
   security-report:
     image: alpine:latest
-    container_name: marketx_security_report
+    container_name: Cash-fllow_security_report
     restart: "no"
     command: >
       sh -c "echo 'Waiting for reports...' &&
@@ -123,11 +123,11 @@ services:
     depends_on:
       - zap
     networks:
-      - marketx_net
+      - Cash-fllow_net
     profiles:
       - security-test
 
 # ── Network ────────────────────────────────────────────────────────
 networks:
-  marketx_net:
+  Cash-fllow_net:
     external: true

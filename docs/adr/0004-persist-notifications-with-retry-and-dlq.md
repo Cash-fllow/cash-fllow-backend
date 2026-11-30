@@ -2,12 +2,12 @@
 
 - Status: Accepted
 - Date: 2026-04-24
-- Deciders: MarketX maintainers
+- Deciders: Cash-fllow maintainers
 - Technical Story: #371 Introduce architecture decision records
 
 ## Context
 
-Notifications in MarketX span multiple channels and side effects, including in-app persistence, WebSocket delivery, email, push attempts, retries, and dead-letter handling. When notification architecture lives only in implementation docs, contributors can miss the core expectation that delivery reliability and operational visibility matter as much as feature completeness.
+Notifications in Cash-fllow span multiple channels and side effects, including in-app persistence, WebSocket delivery, email, push attempts, retries, and dead-letter handling. When notification architecture lives only in implementation docs, contributors can miss the core expectation that delivery reliability and operational visibility matter as much as feature completeness.
 
 If this remains implicit, new notification paths may bypass persistence, skip retry policies, or fail without observable recovery tooling.
 

@@ -1,4 +1,4 @@
-# Makefile - MarketX Backend Engine
+# Makefile - Cash-fllow Backend Engine
 # Helper targets for local development and CI
 
 .PHONY: help install start test lint typecheck coverage pr-check doctor local-infra local-infra-down

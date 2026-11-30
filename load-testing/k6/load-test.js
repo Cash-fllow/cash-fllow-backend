@@ -1,5 +1,5 @@
 /**
- * K6 Load Testing Script for MarketX Backend
+ * K6 Load Testing Script for Cash-fllow Backend
  * 
  * This script simulates 200 virtual users hitting heavy query endpoints
  * over a 5-minute peak duration to identify performance bottlenecks,

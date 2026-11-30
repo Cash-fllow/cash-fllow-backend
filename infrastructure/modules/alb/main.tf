@@ -1,5 +1,5 @@
 resource "aws_lb" "main" {
-  name               = "marketx-alb"
+  name               = "Cash-fllow-alb"
   internal           = false
   load_balancer_type = "application"
   subnets            = var.public_subnets
@@ -16,7 +16,7 @@ resource "aws_lb_listener" "https" {
 }
 
 resource "aws_lb_target_group" "ecs" {
-  name        = "marketx-ecs-tg"
+  name        = "Cash-fllow-ecs-tg"
   port        = 3000
   protocol    = "HTTP"
   vpc_id      = var.vpc_id

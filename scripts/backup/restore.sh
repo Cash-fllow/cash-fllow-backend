@@ -4,7 +4,7 @@
 #
 # Examples:
 #   ./scripts/backup/restore.sh postgres-backups/backup-scheduled-2024-01-15T02-00-00Z.dump
-#   ./scripts/backup/restore.sh postgres-backups/backup-manual-2024-01-14.dump marketx_restored
+#   ./scripts/backup/restore.sh postgres-backups/backup-manual-2024-01-14.dump Cash-fllow_restored
 set -euo pipefail
 
 S3_KEY="${1:?Usage: restore.sh <s3-key> [target-db]}"

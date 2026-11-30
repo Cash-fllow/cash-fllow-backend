@@ -90,7 +90,7 @@ export class LoggerService implements OnModuleDestroy {
     this.logger = winston.createLogger({
       level: process.env.LOG_LEVEL || 'info',
       format: customFormat,
-      defaultMeta: { service: 'marketx-api' },
+      defaultMeta: { service: 'Cash-fllow-api' },
       transports: [
         // Console transport (always active)
         new winston.transports.Console({

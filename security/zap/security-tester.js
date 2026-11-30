@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 
 /**
- * OWASP ZAP Security Penetration Test Runner - MarketX Backend
+ * OWASP ZAP Security Penetration Test Runner - Cash-fllow Backend
  * 
  * Automated DAST (Dynamic Application Security Testing) for SQL Injection
  * and Cross-Site Request Forgery (CSRF) vulnerability detection.
  * 
  * @module security/zap/security-tester
  * @version 1.0.0
- * @author MarketX Security Team
+ * @author Cash-fllow Security Team
  */
 
 const http = require('http');
@@ -251,7 +251,7 @@ const zap = {
       port: CONFIG.zapPort,
       path: '/JSON/report/action/generate',
       method: 'POST'
-    }, `apiKey=${CONFIG.zapApiKey}&title=MarketX%20Backend%20Security%20Report&template=traditional-json`);
+    }, `apiKey=${CONFIG.zapApiKey}&title=Cash-fllow%20Backend%20Security%20Report&template=traditional-json`);
     return res.data;
   }
 };
@@ -356,7 +356,7 @@ async function generateReport() {
   // Generate JSON report
   const report = {
     metadata: {
-      title: 'MarketX Backend Security Report',
+      title: 'Cash-fllow Backend Security Report',
       timestamp: new Date().toISOString(),
       scanner: 'OWASP ZAP',
       version: '2.x'
@@ -376,18 +376,18 @@ async function generateReport() {
   };
   
   // Save JSON report
-  const jsonFile = path.join(CONFIG.reportDir, `marketx_security_${CONFIG.timestamp}.json`);
+  const jsonFile = path.join(CONFIG.reportDir, `Cash-fllow_security_${CONFIG.timestamp}.json`);
   fs.writeFileSync(jsonFile, JSON.stringify(report, null, 2));
   logger.info(`JSON report saved: ${jsonFile}`);
   
   // Generate HTML report
-  const htmlFile = path.join(CONFIG.reportDir, `marketx_security_${CONFIG.timestamp}.html`);
+  const htmlFile = path.join(CONFIG.reportDir, `Cash-fllow_security_${CONFIG.timestamp}.html`);
   const html = generateHtmlReport(report);
   fs.writeFileSync(htmlFile, html);
   logger.info(`HTML report saved: ${htmlFile}`);
   
   // Generate summary text
-  const summaryFile = path.join(CONFIG.reportDir, `marketx_security_${CONFIG.timestamp}_summary.txt`);
+  const summaryFile = path.join(CONFIG.reportDir, `Cash-fllow_security_${CONFIG.timestamp}_summary.txt`);
   const summary = generateTextSummary(report);
   fs.writeFileSync(summaryFile, summary);
   logger.info(`Summary report saved: ${summaryFile}`);
@@ -404,7 +404,7 @@ function generateHtmlReport(report) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MarketX Backend Security Report</title>
+  <title>Cash-fllow Backend Security Report</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
@@ -440,7 +440,7 @@ function generateHtmlReport(report) {
 <body>
   <div class="container">
     <div class="header">
-      <h1>🛡️ MarketX Backend Security Report</h1>
+      <h1>🛡️ Cash-fllow Backend Security Report</h1>
       <p>Generated: ${report.metadata.timestamp}</p>
       <p>Scanner: ${report.metadata.scanner}</p>
     </div>
@@ -483,7 +483,7 @@ function generateHtmlReport(report) {
     </div>
     
     <div class="footer">
-      <p>MarketX Backend - Automated Security Penetration Test Report</p>
+      <p>Cash-fllow Backend - Automated Security Penetration Test Report</p>
       <p>Powered by OWASP ZAP DAST Scanner</p>
     </div>
   </div>
@@ -497,7 +497,7 @@ function generateHtmlReport(report) {
 function generateTextSummary(report) {
   return `
 ═══════════════════════════════════════════════════════════════════════════════
-                    MarketX Backend Security Test Summary
+                    Cash-fllow Backend Security Test Summary
 ═══════════════════════════════════════════════════════════════════════════════
 Generated: ${report.metadata.timestamp}
 Scanner: ${report.metadata.scanner}
@@ -586,7 +586,7 @@ async function main() {
     logger.section('INITIALIZATION');
     
     // Wait for services
-    logger.info(`Waiting for MarketX API at ${CONFIG.apiHost}:${CONFIG.apiPort}...`);
+    logger.info(`Waiting for Cash-fllow API at ${CONFIG.apiHost}:${CONFIG.apiPort}...`);
     await waitForService(CONFIG.apiHost, CONFIG.apiPort);
     
     logger.info(`Waiting for OWASP ZAP at ${CONFIG.zapHost}:${CONFIG.zapPort}...`);
@@ -596,7 +596,7 @@ async function main() {
     
     // Initialize ZAP context
     logger.section('SPIDER SCANNING');
-    const contextName = 'MarketX_Backend';
+    const contextName = 'Cash-fllow_Backend';
     await zap.createContext(contextName);
     await zap.includeInContext(contextName, `.*${CONFIG.apiHost}.*`);
     logger.info('Context created and configured');

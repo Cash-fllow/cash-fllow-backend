@@ -1,7 +1,7 @@
 /**
  * Pact Provider Verification
  * 
- * Verifies that the MarketX-Backend provider meets all consumer contracts
+ * Verifies that the cash-fllow-backend provider meets all consumer contracts
  */
 
 import { Verifier, VerifierOptions } from '@pact-foundation/pact';

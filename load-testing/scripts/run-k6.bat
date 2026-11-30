@@ -27,7 +27,7 @@ set "SUMMARY_FILE=%OUTPUT_DIR%\k6-summary-%TIMESTAMP%.json"
 REM Print banner
 echo.
 echo ================================================================
-echo            K6 Load Testing - MarketX Backend
+echo            K6 Load Testing - Cash-fllow Backend
 echo ================================================================
 echo.
 

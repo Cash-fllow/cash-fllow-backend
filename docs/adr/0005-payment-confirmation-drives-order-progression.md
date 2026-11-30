@@ -2,12 +2,12 @@
 
 - Status: Accepted
 - Date: 2026-04-24
-- Deciders: MarketX maintainers
+- Deciders: Cash-fllow maintainers
 - Technical Story: #371 Introduce architecture decision records
 
 ## Context
 
-MarketX handles marketplace payments through explicit payment records, monitoring, verification, timeout handling, and downstream order updates. Contributors touching orders, payments, escrow, or webhooks need a stable rule for how payment state affects order state and where payment verification logic belongs.
+Cash-fllow handles marketplace payments through explicit payment records, monitoring, verification, timeout handling, and downstream order updates. Contributors touching orders, payments, escrow, or webhooks need a stable rule for how payment state affects order state and where payment verification logic belongs.
 
 If this stays implicit, it becomes easy to collapse payment and order state together, update orders before payment verification is complete, or bypass timeout and audit behavior in one-off integrations.
 

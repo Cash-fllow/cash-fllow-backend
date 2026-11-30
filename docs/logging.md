@@ -2,7 +2,7 @@
 
 ## Overview
 
-The MarketX backend implements a comprehensive logging and monitoring system using Winston, custom interceptors, and exception filters. This system provides structured logging, performance tracking, and error monitoring across all services.
+The Cash-fllow backend implements a comprehensive logging and monitoring system using Winston, custom interceptors, and exception filters. This system provides structured logging, performance tracking, and error monitoring across all services.
 
 ## Features
 
@@ -132,7 +132,7 @@ Middleware for low-level request/response logging with performance tracking.
   "message": "User created successfully",
   "context": {
     "userId": "uuid-123",
-    "service": "marketx-api"
+    "service": "Cash-fllow-api"
   }
 }
 ```

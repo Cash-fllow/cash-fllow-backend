@@ -307,7 +307,7 @@ app.use((req, res, next) => {
 NODE_ENV=production
 STELLAR_HORIZON_URL=https://horizon.stellar.org
 STELLAR_NETWORK_PASSPHRASE=Public Global Stellar Network ; September 2015
-DATABASE_URL=postgresql://user:password@prod-db-host/marketx_payments
+DATABASE_URL=postgresql://user:password@prod-db-host/Cash-fllow_payments
 LOG_LEVEL=info
 PAYMENT_TIMEOUT_MINUTES=30
 ```

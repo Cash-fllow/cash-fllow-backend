@@ -1,7 +1,7 @@
 # Multi-Currency Support
 
 ## Overview
-MarketX now supports multi-currency pricing with automatic conversion based on real-time exchange rates.
+Cash-fllow now supports multi-currency pricing with automatic conversion based on real-time exchange rates.
 
 ## Features
 

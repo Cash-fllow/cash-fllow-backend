@@ -1,9 +1,9 @@
 {
   "consumer": {
-    "name": "MarketX-Web-Frontend"
+    "name": "cash-fllow-web-frontend"
   },
   "provider": {
-    "name": "MarketX-Backend"
+    "name": "cash-fllow-backend"
   },
   "interactions": [
     {

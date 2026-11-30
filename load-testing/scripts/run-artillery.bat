@@ -27,7 +27,7 @@ set "REPORT_FILE=%OUTPUT_DIR%\artillery-report-%TIMESTAMP%.html"
 REM Print banner
 echo.
 echo ================================================================
-echo          Artillery Load Testing - MarketX Backend
+echo          Artillery Load Testing - Cash-fllow Backend
 echo ================================================================
 echo.
 

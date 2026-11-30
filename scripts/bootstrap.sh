@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# MarketX Backend – One-Command Local Bootstrap
+# Cash-fllow Backend – One-Command Local Bootstrap
 # Usage: npm run bootstrap  OR  bash scripts/bootstrap.sh
 # =============================================================================
 set -euo pipefail
@@ -32,7 +32,7 @@ version_gte() {
 # ── 0. Banner ─────────────────────────────────────────────────────────────────
 echo -e "${BOLD}"
 echo "  ╔═══════════════════════════════════════╗"
-echo "  ║   MarketX Backend – Local Bootstrap   ║"
+echo "  ║   Cash-fllow Backend – Local Bootstrap   ║"
 echo "  ╚═══════════════════════════════════════╝"
 echo -e "${RESET}"
 
@@ -92,7 +92,7 @@ $DOCKER_COMPOSE_CMD --profile local-dev up -d --remove-orphans
 info "Waiting for Postgres to be ready..."
 for i in $(seq 1 30); do
   if $DOCKER_COMPOSE_CMD exec -T postgres \
-       pg_isready -U "${DB_USER:-marketx_user}" -d "${DB_NAME:-marketx}" \
+       pg_isready -U "${DB_USER:-Cash-fllow_user}" -d "${DB_NAME:-Cash-fllow}" \
        &>/dev/null 2>&1; then
     success "Postgres is ready."
     break

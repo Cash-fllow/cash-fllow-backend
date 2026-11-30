@@ -2,12 +2,12 @@
 
 ## Overview
 
-MarketX uses two complementary async layers:
+Cash-fllow uses two complementary async layers:
 
 | Layer | Technology | Purpose |
 |---|---|---|
 | In-process events | `@nestjs/event-emitter` (EventEmitter2) | Synchronous cross-module fan-out within the same process |
-| Broker broadcast | RabbitMQ (`amqp-connection-manager`) | Durable fan-out to external consumers via `marketx.domain-events` (fanout exchange) |
+| Broker broadcast | RabbitMQ (`amqp-connection-manager`) | Durable fan-out to external consumers via `Cash-fllow.domain-events` (fanout exchange) |
 | Background queues | BullMQ / Bull (`@nestjs/bull` + Redis) | Scheduled/retry jobs (email, image processing, recommendations) |
 
 The `RabbitMqService` (`src/messaging/rabbitmq.module.ts`) bridges the two: it subscribes to **all** EventEmitter2 events via `onAny` and republishes them as JSON envelopes on the RabbitMQ exchange.
@@ -102,7 +102,7 @@ Defined in `src/job-processing/queue.constants.ts`, registered globally in `Jobs
 
 ## RabbitMQ
 
-- **Exchange**: `marketx.domain-events` (fanout, durable)
+- **Exchange**: `Cash-fllow.domain-events` (fanout, durable)
 - **Envelope schema**: `EventEnvelope` from `src/common/event-contracts.ts`
 - **Headers**: `x-event-type`, `x-domain`, `x-schema-version`, `x-event-id`
 - **Config**: `AMQP_URL` or `RABBITMQ_URL` env variable (default: `amqp://rabbitmq:5672`)

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the standardized event-driven pub/sub architecture implemented in the MarketX-backend project. The architecture decouples business logic from side-effects (email, notifications, analytics, etc.) by using the `@nestjs/event-emitter` package.
+This document describes the standardized event-driven pub/sub architecture implemented in the Cash-fllow-backend project. The architecture decouples business logic from side-effects (email, notifications, analytics, etc.) by using the `@nestjs/event-emitter` package.
 
 ## Key Principles
 

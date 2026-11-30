@@ -1,4 +1,4 @@
-MARKETX DATABASE SCHEMA - ENTITY RELATIONSHIP DIAGRAM
+Cash-fllow DATABASE SCHEMA - ENTITY RELATIONSHIP DIAGRAM
 
 ┌─────────────┐          ┌─────────────┐          ┌─────────────┐
 │   USERS     │          │  PRODUCTS   │          │   ORDERS    │

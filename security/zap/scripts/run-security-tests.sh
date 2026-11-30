@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ###############################################################################
-# OWASP ZAP Security Penetration Test Runner - MarketX Backend
+# OWASP ZAP Security Penetration Test Runner - Cash-fllow Backend
 # Executes automated DAST scanning for SQL injection and CSRF vulnerabilities
 ###############################################################################
 
@@ -63,13 +63,13 @@ wait_for_zap() {
 
 # Wait for API to be ready
 wait_for_api() {
-    log_info "Waiting for MarketX API to be ready..."
+    log_info "Waiting for Cash-fllow API to be ready..."
     local max_attempts=30
     local attempt=1
     
     while [ $attempt -le $max_attempts ]; do
         if curl -s -o /dev/null -w "%{http_code}" "http://${API_HOST}:${API_PORT}/" | grep -q "200\|404\|301"; then
-            log_success "MarketX API is ready"
+            log_success "Cash-fllow API is ready"
             return 0
         fi
         log_info "Attempt $attempt/$max_attempts - API not ready, waiting..."
@@ -88,12 +88,12 @@ init_context() {
     # Create context via API
     curl -s -X POST "http://${ZAP_HOST}:${ZAP_PORT}/JSON/context/new" \
         -d "apiKey=${ZAP_API_KEY}" \
-        -d "contextName=MarketX_Backend" > /dev/null
+        -d "contextName=Cash-fllow_Backend" > /dev/null
     
     # Add the API URL to context
     curl -s -X POST "http://${ZAP_HOST}:${ZAP_PORT}/JSON/context/includeInContext" \
         -d "apiKey=${ZAP_API_KEY}" \
-        -d "contextName=MarketX_Backend" \
+        -d "contextName=Cash-fllow_Backend" \
         -d "regex=.*${API_HOST}.*" > /dev/null
     
     log_success "Context initialized"
@@ -262,12 +262,12 @@ test_csrf_vulnerabilities() {
 generate_report() {
     log_info "Generating security report..."
     
-    local report_file="${REPORT_DIR}/marketx_security_report_${TIMESTAMP}"
+    local report_file="${REPORT_DIR}/Cash-fllow_security_report_${TIMESTAMP}"
     
     # Generate JSON report
     curl -s "http://${ZAP_HOST}:${ZAP_PORT}/JSON/report/generate" \
         -d "apiKey=${ZAP_API_KEY}" \
-        -d "title=MarketX Backend Security Report" \
+        -d "title=Cash-fllow Backend Security Report" \
         -d "description=Automated Security Penetration Test - SQL Injection & CSRF" \
         -d "template=traditional-json" > "${report_file}.json"
     
@@ -291,13 +291,13 @@ generate_summary_report() {
     
     cat > "${report_file}_summary.txt" << EOF
 ###############################################################################
-# MarketX Backend Security Test Summary Report
+# Cash-fllow Backend Security Test Summary Report
 # Generated: $(date -u +"%Y-%m-%d %H:%M:%S UTC")
 ###############################################################################
 
 EXECUTIVE SUMMARY
 =================
-This automated security penetration test evaluated the MarketX Backend API
+This automated security penetration test evaluated the Cash-fllow Backend API
 for SQL Injection and Cross-Site Request Forgery (CSRF) vulnerabilities
 using OWASP ZAP Dynamic Application Security Testing (DAST).
 
@@ -421,7 +421,7 @@ print_alerts_summary() {
 main() {
     echo ""
     echo "╔══════════════════════════════════════════════════════════════════════╗"
-    echo "║       MarketX Backend - Automated Security Penetration Test          ║"
+    echo "║       Cash-fllow Backend - Automated Security Penetration Test          ║"
     echo "║              OWASP ZAP DAST Scanner Configuration                     ║"
     echo "╚══════════════════════════════════════════════════════════════════════╝"
     echo ""

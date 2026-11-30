@@ -1,8 +1,8 @@
-# Disaster Recovery Guide — MarketX Backend
+# Disaster Recovery Guide — Cash-fllow Backend
 
 ## Overview
 
-This document covers backup strategy, recovery procedures, and RTO/RPO targets for the MarketX platform.
+This document covers backup strategy, recovery procedures, and RTO/RPO targets for the Cash-fllow platform.
 
 | Metric | Target |
 |--------|--------|
@@ -43,7 +43,7 @@ DATABASE_NAME=
 AWS_ACCESS_KEY_ID=
 AWS_SECRET_ACCESS_KEY=
 AWS_REGION=us-east-1
-AWS_S3_BACKUP_BUCKET=marketx-backups
+AWS_S3_BACKUP_BUCKET=Cash-fllow-backups
 AWS_S3_BACKUP_PREFIX=postgres-backups
 ```
 
@@ -55,15 +55,15 @@ AWS_S3_BACKUP_PREFIX=postgres-backups
 
 1. Identify the most recent clean backup:
 ```bash
-   aws s3 ls s3://marketx-backups/postgres-backups/ --recursive | sort -r | head -10
+   aws s3 ls s3://Cash-fllow-backups/postgres-backups/ --recursive | sort -r | head -10
 ```
 2. Restore to a **staging database** first to verify data:
 ```bash
-   DATABASE_NAME=marketx_verify ./scripts/backup/restore.sh postgres-backups/backup-scheduled-YYYY-MM-DDT02-00-00Z.dump marketx_verify
+   DATABASE_NAME=Cash-fllow_verify ./scripts/backup/restore.sh postgres-backups/backup-scheduled-YYYY-MM-DDT02-00-00Z.dump Cash-fllow_verify
 ```
 3. Inspect data, then promote to production if correct:
 ```bash
-   ./scripts/backup/restore.sh postgres-backups/backup-scheduled-YYYY-MM-DDT02-00-00Z.dump marketx_production
+   ./scripts/backup/restore.sh postgres-backups/backup-scheduled-YYYY-MM-DDT02-00-00Z.dump Cash-fllow_production
 ```
 
 ### Scenario 2: Full server loss
@@ -80,7 +80,7 @@ AWS_S3_BACKUP_PREFIX=postgres-backups
 
 Trigger an ad-hoc backup via API:
 ```bash
-curl -X POST https://api.marketx.com/admin/backups/trigger \
+curl -X POST https://api.cash-fllow.com/admin/backups/trigger \
   -H "Authorization: Bearer <admin-token>"
 ```
 
@@ -106,16 +106,16 @@ Backup failures are logged as structured errors with `alert: BACKUP_FAILURE`. Wi
 Run monthly (or before major releases):
 ```bash
 # 1. Pick latest backup
-LATEST=$(aws s3 ls s3://marketx-backups/postgres-backups/ | sort -r | head -1 | awk '{print $4}')
+LATEST=$(aws s3 ls s3://Cash-fllow-backups/postgres-backups/ | sort -r | head -1 | awk '{print $4}')
 
 # 2. Restore to test DB
-./scripts/backup/restore.sh "postgres-backups/${LATEST}" marketx_drtest
+./scripts/backup/restore.sh "postgres-backups/${LATEST}" Cash-fllow_drtest
 
 # 3. Smoke test
-psql -U $DATABASE_USER -d marketx_drtest -c "SELECT COUNT(*) FROM users;"
+psql -U $DATABASE_USER -d Cash-fllow_drtest -c "SELECT COUNT(*) FROM users;"
 
 # 4. Cleanup
-psql -U $DATABASE_USER -d postgres -c "DROP DATABASE marketx_drtest;"
+psql -U $DATABASE_USER -d postgres -c "DROP DATABASE Cash-fllow_drtest;"
 ```
 
 Document results in a DR test log with: date, backup used, restore duration, row counts verified.

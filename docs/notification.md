@@ -344,7 +344,7 @@ new WinstonElasticsearch({
   clientOpts: {
     node: process.env.ELASTICSEARCH_URL || 'http://localhost:9200',
   },
-  index: 'marketx-logs',
+  index: 'Cash-fllow-logs',
 })
 ```
 
@@ -355,7 +355,7 @@ import WinstonCloudWatch from 'winston-cloudwatch';
 
 // Add to transports array:
 new WinstonCloudWatch({
-  logGroupName: '/aws/lambda/marketx-api',
+  logGroupName: '/aws/lambda/Cash-fllow-api',
   logStreamName: process.env.NODE_ENV,
   awsAccessKeyId: process.env.AWS_ACCESS_KEY_ID,
   awsSecretKey: process.env.AWS_SECRET_ACCESS_KEY,
@@ -391,7 +391,7 @@ filter {
 output {
   elasticsearch {
     hosts => ["localhost:9200"]
-    index => "marketx-logs-%{+YYYY.MM.dd}"
+    index => "Cash-fllow-logs-%{+YYYY.MM.dd}"
   }
 }
 ```
@@ -433,7 +433,7 @@ new SplunkHttpEventCollector({
 #### 2. Query in Splunk
 
 ```
-index=marketx level=ERROR | stats count by message | sort - count
+index=Cash-fllow level=ERROR | stats count by message | sort - count
 ```
 
 ## Troubleshooting

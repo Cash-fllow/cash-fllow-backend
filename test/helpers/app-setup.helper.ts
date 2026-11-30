@@ -26,7 +26,7 @@ export interface E2EApp {
  */
 export async function createE2EApp(): Promise<E2EApp> {
   const pg = await new PostgreSqlContainer('postgres:15-alpine')
-    .withDatabase('marketx_e2e')
+    .withDatabase('cash_fllow_e2e')
     .withUsername('test')
     .withPassword('test')
     .start();

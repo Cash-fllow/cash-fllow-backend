@@ -9,7 +9,7 @@ const VALID_CONFIG: Record<string, string> = {
   DATABASE_PORT: '5432',
   DATABASE_USER: 'postgres',
   DATABASE_PASSWORD: 'password',
-  DATABASE_NAME: 'marketx',
+  DATABASE_NAME: 'Cash-fllow',
   JWT_SECRET: 'super-secret-signing-key-that-is-long-enough',
   JWT_ACCESS_SECRET: 'super-secret-access-key-that-is-long-enough',
   JWT_REFRESH_SECRET: 'super-secret-refresh-key-that-is-long-enough',

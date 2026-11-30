@@ -1,8 +1,8 @@
-# Load Testing Guide - MarketX Backend
+# Load Testing Guide - Cash-fllow Backend
 
 ## Overview
 
-This guide provides comprehensive documentation for the distributed load testing workflows implemented for the MarketX Backend API. The load testing infrastructure is designed to identify concurrent threshold capabilities, visualize performance bottlenecks, and provide quantitative evidence for optimization decisions.
+This guide provides comprehensive documentation for the distributed load testing workflows implemented for the Cash-fllow Backend API. The load testing infrastructure is designed to identify concurrent threshold capabilities, visualize performance bottlenecks, and provide quantitative evidence for optimization decisions.
 
 ## Table of Contents
 
@@ -341,7 +341,7 @@ node --inspect app.js
   type: 'postgres',
   host: 'localhost',
   port: 5432,
-  database: 'marketx',
+  database: 'Cash-fllow',
   poolSize: 50, // Increase from default 10
   extra: {
     max: 50,
@@ -506,7 +506,7 @@ jobs:
 **Diagnosis**:
 ```bash
 # Check application logs
-docker logs marketx-backend --tail 100
+docker logs Cash-fllow-backend --tail 100
 
 # Check database connections
 docker exec -it postgres psql -U postgres -c "SELECT count(*) FROM pg_stat_activity;"

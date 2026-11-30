@@ -1,7 +1,7 @@
 # Audit Module - Complete Testing Guide
 
 ## Overview
-This guide provides step-by-step instructions to verify that the immutable audit log system has been successfully implemented for MarketX. The system meets all acceptance criteria:
+This guide provides step-by-step instructions to verify that the immutable audit log system has been successfully implemented for Cash-fllow. The system meets all acceptance criteria:
 
 ✅ **Standalone AuditModule and AuditEntity** - Created with enhanced state tracking
 ✅ **Event Listeners** - Global listeners for password_changed, wallet.withdrawal_requested, etc.
@@ -22,7 +22,7 @@ Before testing, ensure you have:
 
 ```bash
 # Navigate to project directory
-cd /home/student/Desktop/MarketX-backend
+cd /home/student/Desktop/Cash-fllow-backend
 
 # Install dependencies
 npm install
@@ -636,7 +636,7 @@ npm test -- path/to/spec.ts
 
 ```bash
 # Solution: Verify PostgreSQL is running
-psql -h localhost -U postgres -d marketx -c "SELECT 1"
+psql -h localhost -U postgres -d Cash-fllow -c "SELECT 1"
 
 # If not running, start PostgreSQL:
 sudo service postgresql start  # On Linux

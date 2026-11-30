@@ -74,7 +74,7 @@ done
 # Print banner
 echo -e "${BLUE}"
 echo "╔════════════════════════════════════════════════════════════╗"
-echo "║            K6 Load Testing - MarketX Backend              ║"
+echo "║            K6 Load Testing - Cash-fllow Backend              ║"
 echo "╚════════════════════════════════════════════════════════════╝"
 echo -e "${NC}"
 

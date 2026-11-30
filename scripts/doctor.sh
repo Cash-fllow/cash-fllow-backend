@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# MarketX Environment Diagnostics (Shell Version)
+# Cash-fllow Environment Diagnostics (Shell Version)
 # No dependencies required except basic shell tools and nc (netcat)
 
 RED='\033[0;31m'
@@ -51,7 +51,7 @@ check_port() {
     fi
 }
 
-echo -e "\n${BOLD}MarketX Environment Diagnostics${NC}\n"
+echo -e "\n${BOLD}Cash-fllow Environment Diagnostics${NC}\n"
 
 log "INFO" "--- System Checks ---"
 check_version "node" "Node.js"

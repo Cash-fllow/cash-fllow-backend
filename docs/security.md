@@ -2,11 +2,11 @@
 
 ## Overview
 
-This document outlines the comprehensive API security and rate limiting policies implemented in the MarketX backend. The system is designed to protect against abuse, data breaches, and attacks while maintaining a positive experience for legitimate users.
+This document outlines the comprehensive API security and rate limiting policies implemented in the Cash-fllow backend. The system is designed to protect against abuse, data breaches, and attacks while maintaining a positive experience for legitimate users.
 
 ## Security Pipeline
 
-MarketX now runs default security checks on push and pull request workflows for `main` and `develop`.
+Cash-fllow now runs default security checks on push and pull request workflows for `main` and `develop`.
 
 - Secret scanning uses `zricethezav/gitleaks-action` to detect leaked credentials and secrets in the repository.
 - Dependency vulnerability reporting uses `npm audit --audit-level=moderate` to fail builds on moderate or higher vulnerabilities.
@@ -278,7 +278,7 @@ Prevents unauthorized cross-origin requests.
 **Configuration**:
 ```bash
 # Comma-separated list of allowed origins
-CORS_ORIGIN=http://localhost:3000,https://app.marketx.com,https://admin.marketx.com
+CORS_ORIGIN=http://localhost:3000,https://app.cash-fllow.com,https://admin.cash-fllow.com
 ```
 
 **Configured Methods**: GET, POST, PUT, PATCH, DELETE, OPTIONS
@@ -422,10 +422,10 @@ HSTS_MAX_AGE=max-age=31536000; includeSubDomains; preload
 
 ```bash
 # Check security headers
-curl -I https://api.marketx.com/api/status | grep -i "X-\|Strict\|Content-Security\|Referrer"
+curl -I https://api.cash-fllow.com/api/status | grep -i "X-\|Strict\|Content-Security\|Referrer"
 
 # Use online tool
-# https://securityheaders.com/?q=api.marketx.com
+# https://securityheaders.com/?q=api.cash-fllow.com
 ```
 
 ---
@@ -452,7 +452,7 @@ NODE_ENV=production
 RATE_LIMIT_API_LIMIT=50
 RATE_LIMIT_API_WINDOW=900000
 MAX_JSON_SIZE=5mb
-CORS_ORIGIN=https://app.marketx.com
+CORS_ORIGIN=https://app.cash-fllow.com
 BLOCKED_IPS=192.0.2.0/24,203.0.113.0/24
 ENABLE_IP_WHITELIST=true
 IP_WHITELIST=203.0.113.100,203.0.113.101
@@ -470,7 +470,7 @@ Example startup logs:
 ```
 [Bootstrap] Application started on port 3000
 [Bootstrap] Environment: production
-[Bootstrap] CORS origins: https://app.marketx.com
+[Bootstrap] CORS origins: https://app.cash-fllow.com
 [Bootstrap] Max JSON payload: 5mb
 [Bootstrap] Max file upload: 50mb
 [Bootstrap] Rate limiting configured: AUTH=5/15min, API=50/15min
@@ -527,7 +527,7 @@ const logger = winston.createLogger({
     new elasticsearch.ElasticsearchTransport({
       level: 'info',
       clientOpts: { node: 'http://localhost:9200' },
-      index: 'marketx-logs',
+      index: 'Cash-fllow-logs',
     }),
   ],
 });
@@ -829,7 +829,7 @@ For questions or issues related to API security:
 1. Check this documentation
 2. Review the code comments in `src/common/`
 3. Check application logs for security warnings
-4. Contact: security@marketx.com
+4. Contact: security@cash-fllow.com
 
 ---
 

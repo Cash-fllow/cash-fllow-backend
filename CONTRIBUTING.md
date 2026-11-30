@@ -1,6 +1,6 @@
-# Contributing to MarketX Backend Engine
+# Contributing to Cash-fllow Backend Engine
 
-First off, thank you for considering contributing to MarketX! It's people like you that make MarketX such a great tool.
+First off, thank you for considering contributing to Cash-fllow! It's people like you that make Cash-fllow such a great tool.
 
 This guide will help you get started with your first contribution. Please read it thoroughly to understand our development workflow and standards.
 
@@ -32,12 +32,12 @@ This tool checks for required versions, `.env` configuration, and connectivity t
 1. Fork the repository on GitHub.
 2. Clone your fork locally:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/MarketX-backend.git
-   cd MarketX-backend
+   git clone https://github.com/YOUR_USERNAME/Cash-fllow-backend.git
+   cd Cash-fllow-backend
    ```
 3. Add the upstream repository as a remote:
    ```bash
-   git remote add upstream https://github.com/Cybermaxi7/MarketX-backend.git
+   git remote add upstream https://github.com/Cybermaxi7/Cash-fllow-backend.git
    ```
 
 ### 4. Environment Setup

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The MarketX Tiered Loyalty & Rewards Program Engine is a comprehensive system designed to incentivize repeat purchases and reward high-value customers. The system implements a multi-tier loyalty program with points earning, redemption, and tier-based benefits.
+The Cash-fllow Tiered Loyalty & Rewards Program Engine is a comprehensive system designed to incentivize repeat purchases and reward high-value customers. The system implements a multi-tier loyalty program with points earning, redemption, and tier-based benefits.
 
 ## Features
 

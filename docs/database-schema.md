@@ -1,8 +1,8 @@
-# MarketX Database Schema Documentation
+# Cash-fllow Database Schema Documentation
 
 ## Overview
 
-This document describes the core database schema for the MarketX marketplace platform. The schema follows database normalization principles and includes proper indexing for query optimization.
+This document describes the core database schema for the Cash-fllow marketplace platform. The schema follows database normalization principles and includes proper indexing for query optimization.
 
 ## Entity Relationship Diagram
 

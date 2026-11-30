@@ -124,11 +124,11 @@ export function createEventEnvelope<T>(
     payload,
     metadata: options?.metadata
       ? {
-          producerService: 'marketx-backend',
+          producerService: 'Cash-fllow-backend',
           ...options.metadata,
         }
       : {
-          producerService: 'marketx-backend',
+          producerService: 'Cash-fllow-backend',
         },
   };
 }

@@ -1,8 +1,8 @@
-# Pact Contract Testing for MarketX-Backend
+# Pact Contract Testing for cash-fllow-backend
 
 ## Overview
 
-This directory contains the Consumer-Driven Contract (CDC) testing implementation using [Pact](https://pact.io/) for the MarketX-Backend API. Contract testing ensures that changes to the backend API don't break frontend applications that depend on it.
+This directory contains the Consumer-Driven Contract (CDC) testing implementation using [Pact](https://pact.io/) for the cash-fllow-backend API. Contract testing ensures that changes to the backend API don't break frontend applications that depend on it.
 
 ##  Problem Solved
 
@@ -28,7 +28,7 @@ pact/
 ├── provider-verifier.ts               # Provider verification script
 ├── contracts/                         # Consumer contract files
 │   └── examples/                      # Example contracts
-│       └── MarketX-Web-Frontend-MarketX-Backend.json
+│       └── cash-fllow-web-frontend-cash-fllow-backend.json
 ├── state-handlers/                    # Provider state setup
 │   ├── index.ts                       # State handler registry
 │   ├── product.state-handler.ts       # Product-related states
@@ -61,7 +61,7 @@ npm run pact:verify
 ### 3. Verify Specific Consumer
 
 ```bash
-npm run pact:verify:consumer MarketX-Web-Frontend
+npm run pact:verify:consumer cash-fllow-web-frontend
 ```
 
 ## How It Works

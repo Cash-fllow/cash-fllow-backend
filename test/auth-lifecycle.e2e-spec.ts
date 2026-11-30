@@ -22,7 +22,7 @@ describe('Auth Lifecycle (e2e)', () => {
   let ctx: E2EApp;
 
   const testUser = {
-    email: `auth_lifecycle_${Date.now()}@marketx.test`,
+    email: `auth_lifecycle_${Date.now()}@cash-fllow.test`,
     password: 'SecurePass123!',
     firstName: 'Lifecycle',
     lastName: 'Tester',
@@ -65,7 +65,7 @@ describe('Auth Lifecycle (e2e)', () => {
     it('should reject registration without required fields with 400', async () => {
       await request(ctx.app.getHttpServer())
         .post('/auth/register')
-        .send({ email: 'missingpass@marketx.test' })
+        .send({ email: 'missingpass@cash-fllow.test' })
         .expect(400);
     });
   });
@@ -98,7 +98,7 @@ describe('Auth Lifecycle (e2e)', () => {
       await request(ctx.app.getHttpServer())
         .post('/auth/login')
         .send({
-          email: 'nonexistent@marketx.test',
+          email: 'nonexistent@cash-fllow.test',
           password: 'SomePassword123!',
         })
         .expect(401);
