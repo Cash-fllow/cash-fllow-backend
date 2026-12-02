@@ -33,6 +33,7 @@ The API listens on `http://localhost:3000` by default. Swagger UI is available a
 | `npm run lint` | Lint source and tests |
 | `npm test` | Run unit tests |
 | `npm run test:e2e` | Run end-to-end tests |
+| `npm run doctor` | Run environment diagnostics |
 | `npm run pr:check` | Run the pre-PR confidence suite |
 
 ## Configuration

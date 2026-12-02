@@ -37,13 +37,9 @@
     "pact:test": "npm run build && npm run pact:verify",
     "pact:ci": "npm run build && npm run pact:verify",
     "mutation": "stryker run",
-    "mutation:payments": "stryker run --mutate \"src/payments/payments.service.ts\"",
     "mutation:orders": "stryker run --mutate \"src/orders/orders.service.ts\"",
-    "mutation:shipping": "stryker run --mutate \"src/shipping/shipping.service.ts\"",
     "mutation:escrow": "stryker run --mutate \"src/escrow/escrow.service.ts\"",
-    "mutation:transactions": "stryker run --mutate \"src/transactions/transactions.service.ts\"",
-    "mutation:refunds": "stryker run --mutate \"src/refunds/refunds.service.ts\"",
-    "mutation:wallet": "stryker run --mutate \"src/wallet/wallet.service.ts\""
+    "doctor": "bash scripts/doctor.sh"
   },
   "dependencies": {
     "@aws-sdk/client-rekognition": "^3.1068.0",
